@@ -1,0 +1,27 @@
+/* The rendered guns, equipment, knife, operator, and parts. */
+.art {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+/* The operator is cut out like the other renders, so it sits on the tile with no frame and is never cropped. */
+.art-portrait {
+  display: block;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: saturate(0.85) contrast(1.05);
+}
+.art-unmarked .art-gun {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+/* A rail slot's part picture: a square as wide as the slot's content, at most 40 px. */
+.art-part-icon {
+  display: block;
+  width: 100%;
+  max-width: 40px;
+  aspect-ratio: 1;
+  margin-top: 4px;
+  object-fit: contain;
+  pointer-events: none;
+}

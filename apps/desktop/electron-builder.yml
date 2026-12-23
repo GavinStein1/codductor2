@@ -1,0 +1,12 @@
+# An unsigned directory build, enough to run the packaged app. `npx electron-builder --dir`.
+appId: dev.loadout.desktop
+productName: Loadout
+directories:
+  output: release
+files:
+  - dist/**
+  - '!dist/**/*.map'
+  - package.json
+mac:
+  target: dir
+  identity: null

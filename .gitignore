@@ -1,0 +1,14 @@
+# Dependencies and build output
+node_modules
+dist
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor, OS and tool state
+.DS_Store
+*.log
+.claude/settings.local.json
+.claude/worktrees

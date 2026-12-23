@@ -1,0 +1,409 @@
+
+.lo-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 18px;
+}
+.lo-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 6px 14px;
+  background: none;
+  border: 1px solid #ffffff33;
+  cursor: pointer;
+}
+.lo-edit-row.focused {
+  background: #ffffff1a;
+  border-color: var(--mw2-ink-4);
+}
+.lo-edit-label {
+  width: 130px;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1em;
+  color: var(--mw2-ink-3);
+}
+.lo-edit-value {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.04em;
+  color: var(--mw2-ink);
+}
+.lo-step {
+  width: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--condensed);
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--mw2-ink-3);
+  cursor: pointer;
+}
+.lo-edit-row.focused .lo-step {
+  color: var(--mw2-ink);
+}
+.lo-edit-input {
+  width: 10ch;
+  padding: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--mw2-ink-4);
+  font-family: var(--condensed);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.04em;
+  color: var(--mw2-ink);
+}
+.lo-edit-row.focused .lo-edit-input {
+  border-bottom-color: var(--mw2-ink);
+}
+.lo-edit-input::placeholder {
+  font-weight: 500;
+  color: var(--mw2-ink-4);
+}
+.lo-edit-note {
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  color: var(--mw2-ink-3);
+}
+.lo-edit-foot {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+.lo-edit-done,
+.lo-edit-cancel {
+  padding: 4px 12px;
+  background: none;
+  border: 1px solid var(--mw2-ink-4);
+  font-family: var(--condensed);
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  color: var(--mw2-ink-2);
+  cursor: pointer;
+}
+.lo-edit-done {
+  background: var(--mw2-ink);
+  border-color: var(--mw2-ink);
+  color: var(--mw2-bar);
+}
+
+/*
+ * A slot's picker, from Paper artboard `12 · Slot picker · Lead model · MW2 menu style`. The column, rows, bar, and
+ * the detail's name and gun are the menu's and the gunsmith's; these add the builds, the stats, compare, and tune.
+ */
+.lo-picker {
+  position: absolute;
+  inset: 0;
+}
+.lo-pick-list {
+  flex: 0 1 auto;
+}
+.lo-picker .gs-skill.lo-pick-none:not(.selected) .gs-skill-name {
+  color: var(--mw2-ink-4);
+}
+.lo-pick-tune {
+  color: var(--mw2-ink);
+}
+
+/* The lead model picker's builds, under a rule in the column. */
+.lo-picker .mw2-rule {
+  margin-top: 4px;
+}
+.lo-builds {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  min-height: 0;
+  width: calc(100% + var(--mw2-bar-overhang));
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.lo-builds-head {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 16px calc(34px + var(--mw2-bar-overhang)) 4px 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-2);
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+.lo-builds-saved {
+  color: var(--mw2-ink-4);
+}
+.lo-build {
+  gap: 18px;
+}
+.lo-builds:not(.focused) .mw2-bar {
+  opacity: 0.45;
+}
+.lo-build.dimmed .mw2-row-label {
+  color: var(--mw2-ink-4);
+}
+.lo-build.armed .mw2-row-label {
+  color: var(--mw2-refused);
+}
+.lo-build-field {
+  position: relative;
+  width: 60%;
+  padding: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--mw2-ink-4);
+  font-family: var(--condensed);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 34px;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--mw2-ink);
+  caret-color: var(--mw2-ink);
+}
+.lo-builds-notice.done {
+  color: var(--mw2-ink);
+}
+
+/* A model's stats, under its gun: cost and context as text, each benchmark as a bar. */
+.lo-mstats {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+.lo-mstat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-basis: 100%;
+}
+.lo-mstat[data-stat='cost'],
+.lo-mstat[data-stat='context'] {
+  flex-direction: column;
+  flex-basis: auto;
+  align-items: flex-start;
+  gap: 2px;
+  padding-bottom: 6px;
+}
+.lo-mstat-label {
+  flex-shrink: 0;
+  width: 150px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-2);
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+.lo-mstat[data-stat='cost'] .lo-mstat-label,
+.lo-mstat[data-stat='context'] .lo-mstat-label {
+  width: auto;
+}
+.lo-mstat-value {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 26px;
+}
+.lo-mstat-bar {
+  display: flex;
+  flex: 1 1 0;
+  height: 6px;
+  background: var(--mw2-pip-off);
+}
+.lo-mstat-bar > div {
+  background: var(--mw2-ink);
+}
+.lo-mstat-none {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-4);
+}
+
+/* Compare and tune share the black panel at the foot of the detail. */
+.lo-pick-panel {
+  margin-top: 16px;
+}
+.lo-compare {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 20px;
+}
+.lo-compare-label,
+.lo-tune-head {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-3);
+}
+.lo-compare-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.lo-compare-field {
+  flex-shrink: 0;
+  width: 112px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-3);
+}
+.lo-compare-was,
+.lo-compare-now {
+  overflow: hidden;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  text-overflow: ellipsis;
+}
+.lo-compare-was.changed {
+  color: var(--mw2-ink-4);
+  text-decoration: line-through;
+}
+.lo-compare-now.kept {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-4);
+}
+.lo-tune {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 6px;
+  width: 260px;
+  padding: 16px 20px;
+}
+.lo-tune-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  white-space: nowrap;
+}
+.mw2-panel .lo-tune .lo-edit-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0 6px;
+  min-height: 0;
+  padding: 4px 8px;
+  background: none;
+  border: 1px solid #ffffff33;
+}
+.mw2-panel .lo-tune .lo-edit-row.focused {
+  background: #ffffff1a;
+  border-color: var(--mw2-ink-4);
+}
+.mw2-panel .lo-tune .lo-edit-label {
+  grid-column: 1 / -1;
+  width: auto;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-3);
+}
+.mw2-panel .lo-tune .lo-edit-value {
+  display: block;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--mw2-ink);
+}
+.mw2-panel .lo-tune .lo-step {
+  color: var(--mw2-ink-4);
+}
+.mw2-panel .lo-tune .lo-edit-row.focused .lo-step {
+  color: var(--mw2-ink);
+}
+
+@media (max-height: 760px) {
+  .lo-mstat[data-stat='cost'],
+  .lo-mstat[data-stat='context'] {
+    padding-bottom: 0;
+  }
+  .lo-mstat-value {
+    font-size: 20px;
+  }
+}
+
+.lo-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  height: 42px;
+  padding: 0 34px;
+  cursor: pointer;
+}
+.lo-menu-label {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 34px;
+  color: var(--mw2-ink);
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+.lo-menu-note {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.14em;
+  color: var(--mw2-ink-3);
+}
+.lo-menu-item.selected {
+  background: var(--mw2-bar);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.lo-menu-item.selected .lo-menu-label {
+  text-shadow: none;
+}
+/* An armed delete, waiting for the second Return. */
+.lo-menu-item.armed .lo-menu-label {
+  color: var(--mw2-refused);
+}
+.lo-menu-field {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--mw2-ink-4);
+  font-family: var(--condensed);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 34px;
+  text-align: right;
+  color: var(--mw2-ink);
+  caret-color: var(--mw2-ink);
+}
+.lo-menu-foot {
+  padding: 14px 34px 0;
+  font-family: var(--body);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 23px;
+  text-align: right;
+  color: var(--mw2-ink-2);
+}
+.lo-menu-foot.refused {
+  color: var(--mw2-refused);
+}

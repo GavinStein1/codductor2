@@ -1,0 +1,1348 @@
+/* Colours, type, and spacing from Paper. The workspace is artboard `13 · Workspace · MW2 menu style`. */
+:root {
+  --condensed: 'Barlow Condensed', system-ui, sans-serif;
+  --body: 'Barlow', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --sidebar-width: 288px;
+  --gutter: 32px;
+
+  --mw2-smoke: #747474;
+  --mw2-haze-light: #9a9998;
+  --mw2-ochre: #cfc159cc;
+  --mw2-ochre-mid: #958152aa;
+  --mw2-ochre-end: #63533300;
+  --mw2-vignette: #2e2d2a99;
+  --mw2-ink: #ffffff;
+  --mw2-ink-2: #ffffffe6;
+  --mw2-ink-3: #ffffffcc;
+  --mw2-ink-4: #ffffffa6;
+  --mw2-shadow: #00000059;
+  --mw2-shadow-strong: #00000066;
+  --mw2-bar: #000000;
+  --mw2-panel: #00000073;
+  --mw2-well: #00000033;
+  --mw2-pip-off: #00000040;
+  --mw2-merged: #9fd4a4;
+  --mw2-refused: #ffd27a;
+  --mw2-removed: #f3a596;
+  --mw2-column: calc(100vw * 640 / 1440);
+  --mw2-bar-overhang: 60px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--mw2-smoke);
+  color: var(--mw2-ink);
+  font-family: var(--body);
+  font-size: 12px;
+  line-height: 16px;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* The workspace: sidebar, chat, and equipped panel side by side on the menus' smoke. */
+/* `.mw2` sets the menus' condensed type, so this outranks it with both classes. */
+.app.mw2 {
+  display: flex;
+  font-family: var(--body);
+}
+
+/* Labels: condensed caps with open tracking. */
+.label {
+  font-family: var(--condensed);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-3);
+  text-transform: uppercase;
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+
+/* Sidebar: a lit column of left-aligned workspaces, the open one on the black bar. */
+/* The box runs 48 px past the lit column, over the chat's margin, so the open row's bar overhangs it as a menu's does. */
+.sidebar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: calc(var(--sidebar-width) + 48px);
+  margin-right: -48px;
+  padding: 28px 0 20px;
+  background: linear-gradient(180deg in oklab, #ffffff21 0%, #ffffff14 45%, #ffffff00 88%) 0 0 / var(--sidebar-width) 100% no-repeat;
+  font-family: var(--condensed);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: none;
+}
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 72px 6px 24px;
+}
+.wordmark {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: 0.01em;
+  text-shadow: var(--mw2-shadow-strong) 0 1px 3px;
+}
+.deploy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--mw2-ink-4);
+  font-family: var(--condensed);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 24px;
+  cursor: pointer;
+}
+.deploy:hover {
+  background: var(--mw2-well);
+  border-color: var(--mw2-ink);
+}
+/* A repo heads its workspaces with how many there are. */
+.repo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 30px 72px 6px 24px;
+  font-size: 11px;
+  line-height: 14px;
+}
+.repo-count {
+  letter-spacing: 0.1em;
+  color: var(--mw2-ink-4);
+}
+.workspace-item {
+  position: relative;
+}
+/* A workspace is one line: its state's pip, its name, and its diff when it has one. The name and state show in full on hover. */
+.workspace {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 72px 0 24px;
+  background: none;
+  border: none;
+  text-align: left;
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+  cursor: pointer;
+}
+.workspace > :not(.mw2-bar) {
+  position: relative;
+}
+.workspace .mw2-bar {
+  top: 2px;
+  right: 36px;
+  height: 30px;
+}
+.workspace .mw2-bar > * {
+  height: 30px;
+}
+.workspace .mw2-bar-block {
+  display: none;
+}
+.workspace .mw2-bar-long {
+  left: 0;
+  right: -16px;
+}
+.workspace .mw2-bar-stripe {
+  right: -36px;
+  width: 22px;
+}
+.workspace.active {
+  text-shadow: none;
+}
+.workspace-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+.workspace-suffix {
+  opacity: 0.55;
+}
+.workspace[data-state='needs-you'] .workspace-name {
+  color: var(--mw2-refused);
+}
+.dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--mw2-ink-4);
+}
+.dot.running {
+  background: var(--mw2-ink);
+  border-color: var(--mw2-ink);
+}
+.dot.needs-you {
+  background: var(--mw2-refused);
+  border-color: var(--mw2-refused);
+}
+.dot.stopped {
+  border-color: var(--mw2-removed);
+}
+.diff {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.added {
+  color: var(--mw2-merged);
+}
+.removed {
+  color: var(--mw2-removed);
+}
+/* Archive shows over the row's right end, where the diff sits, on hover and while it runs. An archive that did not go through leaves a line under the row. */
+.archive {
+  position: absolute;
+  top: 6px;
+  right: 72px;
+  padding: 2px 8px;
+  background: var(--mw2-panel);
+  border: 1px solid var(--mw2-ink-4);
+  font-family: var(--condensed);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  color: var(--mw2-ink);
+  cursor: pointer;
+  opacity: 0;
+}
+.workspace-item:hover .archive,
+.archive:focus-visible,
+.archive:disabled {
+  opacity: 1;
+}
+.workspace-item:hover .diff,
+.workspace-item:has(.archive:disabled) .diff {
+  visibility: hidden;
+}
+.archive:not(:disabled):hover {
+  border-color: var(--mw2-removed);
+}
+.archive:disabled {
+  color: var(--mw2-ink-4);
+  cursor: default;
+}
+.archive-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 2px 48px 6px 12px;
+  padding: 10px 24px 10px 12px;
+  background: var(--mw2-panel);
+  border-left: 3px solid var(--mw2-refused);
+}
+.archive-confirm .label {
+  flex: 1 0 100%;
+  text-align: right;
+  color: var(--mw2-refused);
+}
+.archive-confirm .label.failed {
+  color: var(--mw2-removed);
+}
+.ask-button.discard {
+  border-color: var(--mw2-removed);
+}
+
+/* Chat */
+.chat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chat-header {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 var(--gutter) 0 56px;
+  padding: 28px 0 18px;
+  border-image: linear-gradient(90deg in oklab, var(--mw2-ink-4) 0%, #ffffff00 100%) 0 0 1 0 / 0 0 1px 0;
+  border-bottom: 1px solid transparent;
+}
+.chat-title {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--condensed);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  text-shadow: var(--mw2-shadow-strong) 0 1px 3px;
+}
+.chat-branch {
+  font-family: var(--condensed);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-2);
+  text-transform: uppercase;
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+.messages {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  padding: 18px var(--gutter) 22px 56px;
+  overflow-y: auto;
+  scrollbar-color: #ffffff59 transparent;
+  scrollbar-width: thin;
+}
+
+/* The briefing and each later message in a black panel with a white edge, as the menus' panels are. */
+.row-user {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px;
+  background: var(--mw2-panel);
+  border-left: 3px solid var(--mw2-ink);
+}
+.row-user .label {
+  text-shadow: none;
+}
+.row-user .prose {
+  text-shadow: none;
+}
+.row-assistant {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 21px;
+}
+.row-assistant .label {
+  color: var(--mw2-ink-2);
+}
+
+.prose {
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--mw2-ink);
+  text-shadow: #00000073 0 1px 2px;
+}
+.prose p {
+  margin: 0;
+}
+.prose p + *,
+.prose ul + *,
+.prose ol + *,
+.prose pre + *,
+.prose .diagram + *,
+.prose div.enlargeable + *,
+.prose h1 + *,
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 10px;
+}
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.prose h1,
+.prose h2,
+.prose h3 {
+  margin: 0;
+  font-family: var(--condensed);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.prose code {
+  padding: 1px 4px;
+  background: var(--mw2-well);
+  font-family: var(--mono);
+  font-size: 13px;
+  text-shadow: none;
+}
+.prose pre {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--mw2-panel);
+  overflow-x: auto;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  line-height: 19px;
+}
+.prose a {
+  color: var(--mw2-ink);
+  text-decoration-thickness: 1px;
+}
+.prose img {
+  max-width: 100%;
+}
+.prose .diagram {
+  padding: 12px;
+  background: var(--mw2-panel);
+  overflow-x: auto;
+  text-shadow: none;
+}
+.prose .diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* A table: one black panel the width of the column, as a code block is, with its header a darker band. */
+.table-scroll {
+  max-width: 100%;
+  background: var(--mw2-panel);
+  overflow-x: auto;
+  scrollbar-color: #ffffff59 transparent;
+  scrollbar-width: thin;
+  text-shadow: none;
+}
+/* It wraps text at spaces until it fits the panel, and scrolls sideways once nothing more can wrap. */
+.prose table {
+  width: max-content;
+  min-width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+}
+.prose th,
+.prose td {
+  padding: 9px 14px;
+  font-weight: inherit;
+  text-align: start;
+  vertical-align: baseline;
+}
+.prose th {
+  background: var(--mw2-pip-off);
+  font-family: var(--condensed);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-3);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.prose td {
+  border-top: 1px solid #ffffff1a;
+}
+.prose tbody tr:first-child td {
+  border-top: 0;
+}
+.prose th code,
+.prose td code {
+  white-space: nowrap;
+}
+/* A cell of long text keeps a readable width in a table too wide to fit, where every column is at its narrowest. */
+.prose td[data-long] {
+  min-width: 26ch;
+}
+/* A picture in a cell is at most 240 px each way. The cap is fixed because a share of the column, as `.prose img` has, leaves the column no width to take from the picture. */
+.prose th img,
+.prose td img {
+  max-width: 240px;
+  max-height: 240px;
+}
+
+/* A picture in the chat, with its enlarge button over the top right corner. */
+.enlargeable {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+div.enlargeable {
+  display: block;
+}
+.enlargeable > img {
+  display: block;
+}
+.enlarge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: #000000b3;
+  border: 1px solid var(--mw2-ink-4);
+  color: var(--mw2-ink);
+  cursor: pointer;
+  opacity: 0.75;
+}
+.enlarge svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+}
+.enlargeable:hover .enlarge {
+  opacity: 1;
+}
+.enlarge:hover {
+  border-color: var(--mw2-ink);
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 4vh 4vw;
+  background: #000000d9;
+  cursor: zoom-out;
+}
+.lightbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lightbox .diagram {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  background: #262624;
+}
+.lightbox .diagram svg {
+  width: 100%;
+  height: 100%;
+  max-width: none !important;
+}
+/* A table's button sits in its header band. Enlarged, the table is as wide as its content, up to the window. */
+.table-scroll + .enlarge {
+  top: 4px;
+  right: 4px;
+}
+.lightbox .table-scroll {
+  max-width: 100%;
+  max-height: 100%;
+  background: #262624;
+  overflow: auto;
+}
+
+/* Code highlighting with the menus' accents. */
+.hljs-keyword,
+.hljs-built_in,
+.hljs-type {
+  color: var(--mw2-refused);
+}
+.hljs-string,
+.hljs-regexp {
+  color: var(--mw2-merged);
+}
+.hljs-number,
+.hljs-literal,
+.hljs-deletion {
+  color: var(--mw2-removed);
+}
+.hljs-comment {
+  color: var(--mw2-ink-4);
+}
+.hljs-title,
+.hljs-function {
+  color: var(--mw2-ink);
+}
+
+/* Tool calls: dark strips. A skill that fires is a white one. */
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 21px;
+}
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 34px;
+  padding: 7px 14px;
+  background: #00000059;
+}
+.tool.skill {
+  padding-left: 11px;
+  background: var(--mw2-ink);
+  border-left: 3px solid var(--mw2-bar);
+  color: var(--mw2-bar);
+}
+.tool-name {
+  flex-shrink: 0;
+  width: 150px;
+  overflow: hidden;
+  font-family: var(--condensed);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.16em;
+  white-space: pre;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  color: var(--mw2-ink-3);
+}
+.tool.skill .tool-name {
+  font-weight: 700;
+  color: var(--mw2-bar);
+}
+.tool-detail {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tool-meta {
+  flex-shrink: 0;
+  width: 60px;
+  font-family: var(--condensed);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--mw2-ink-4);
+}
+.tool-meta.live {
+  color: var(--mw2-ink);
+}
+.tool.skill .tool-meta {
+  font-weight: 600;
+  color: var(--mw2-bar);
+}
+
+/* A subagent's row: a black panel with a dimmer edge than a message's. */
+.squad {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  background: var(--mw2-panel);
+  border-left: 3px solid var(--mw2-ink-4);
+}
+.squad .label {
+  flex-shrink: 0;
+  width: 130px;
+  text-shadow: none;
+}
+.squad-text {
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: var(--condensed);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.squad-state {
+  font-family: var(--condensed);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.14em;
+  color: var(--mw2-ink-4);
+}
+.squad-state.live {
+  color: var(--mw2-ink);
+}
+
+/* A permission request, drawn as the menus' popup. */
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 6px;
+  padding: 16px 18px 14px;
+  background: linear-gradient(180deg in oklab, #3a3a38f2 0%, #262624f2 100%);
+  border-top: 3px solid var(--mw2-ink);
+  box-shadow: #00000066 0 12px 28px;
+}
+.ask .label {
+  flex: 1 0 100%;
+  color: var(--mw2-refused);
+  text-shadow: none;
+}
+.ask-detail {
+  flex: 1 0 100%;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ask-button {
+  padding: 4px 22px;
+  background: none;
+  border: 1px solid #ffffff8c;
+  font-family: var(--condensed);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--mw2-ink);
+  cursor: pointer;
+}
+.ask-button.allow {
+  background: var(--mw2-ink);
+  border-color: var(--mw2-ink);
+  font-weight: 600;
+  color: var(--mw2-bar);
+}
+
+/* A message with a checkpoint shows FORK and ROLLBACK at its top right on hover, as a sidebar row shows ARCHIVE. */
+.row-actions {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+}
+.row-user:hover .row-actions,
+.row-actions:focus-within {
+  opacity: 1;
+}
+.row-action {
+  padding: 2px 8px;
+  background: var(--mw2-panel);
+  border: 1px solid var(--mw2-ink-4);
+  font-family: var(--condensed);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  color: var(--mw2-ink);
+  cursor: pointer;
+}
+.row-action:hover:not(:disabled) {
+  border-color: var(--mw2-ink);
+}
+.row-action:disabled {
+  color: var(--mw2-ink-4);
+  border-color: #ffffff40;
+  cursor: default;
+}
+
+.stop-row,
+.notice {
+  padding-left: 21px;
+}
+.notice.undo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stop-row .label,
+.notice.error .label {
+  color: var(--mw2-removed);
+}
+
+/* Composer: the briefing editor's black panel, with the session's state as prompts under it. */
+.composer {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 var(--gutter) 22px 56px;
+}
+/* The send key stays on the last line as the input grows. */
+.composer-box {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--mw2-panel);
+  border-left: 3px solid var(--mw2-ink);
+}
+/* Grows a line at a time with what is typed, up to ten lines, then scrolls. */
+.composer-input {
+  flex: 1 1 0;
+  field-sizing: content;
+  min-height: 24px;
+  max-height: 240px;
+  padding: 0;
+  overflow-y: auto;
+  background: none;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--mw2-ink);
+  caret-color: var(--mw2-ink);
+}
+.composer-input::placeholder {
+  font-style: italic;
+  color: var(--mw2-ink-3);
+}
+.composer-key {
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--condensed);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--mw2-ink);
+  cursor: pointer;
+}
+.composer-key:disabled {
+  color: var(--mw2-ink-4);
+}
+.composer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.composer-foot .label {
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.12em;
+  color: #ffffffd9;
+}
+.composer-foot .label.on {
+  font-weight: 600;
+  color: var(--mw2-ink);
+}
+.composer-foot .stop {
+  padding: 0;
+  background: none;
+  border: none;
+  font-weight: 700;
+  color: var(--mw2-ink);
+  cursor: pointer;
+}
+
+/* The slash command menu opens upward from the prompt it completes, as a menu popup with the black bar on its pick. */
+.slash {
+  position: absolute;
+  left: -3px;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  background: linear-gradient(180deg in oklab, #3a3a38f7 0%, #262624f7 100%);
+  border-top: 3px solid var(--mw2-ink);
+  box-shadow: #00000080 0 12px 28px;
+}
+.slash-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 7px 18px;
+  cursor: pointer;
+}
+.slash-row.picked {
+  background: var(--mw2-bar);
+}
+.slash-name {
+  flex-shrink: 0;
+  font-family: var(--condensed);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--mw2-ink);
+}
+.slash-desc {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--body);
+  font-size: 13px;
+  font-style: italic;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--mw2-ink-3);
+}
+
+/* The right-hand panel: EQUIPPED and TERMINAL tabs, in the gunsmith's tab style. The terminal needs the columns. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 336px;
+}
+.panel[data-tab='terminal'] {
+  width: min(560px, 42vw);
+}
+.panel-tabs {
+  display: flex;
+  flex-shrink: 0;
+  gap: 20px;
+  padding: 28px 28px 0 24px;
+  font-family: var(--condensed);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.12em;
+  color: var(--mw2-ink-3);
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+.panel-tab {
+  padding-bottom: 5px;
+  cursor: pointer;
+}
+.panel-tab.active {
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--mw2-ink);
+  font-weight: 700;
+  color: var(--mw2-ink);
+}
+.panel .notice {
+  padding: 18px 28px 0 24px;
+}
+.terminal-view {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 18px 28px 22px 24px;
+  padding: 8px 4px 8px 10px;
+  background: var(--mw2-bar);
+  border: 1px solid var(--mw2-ink-4);
+}
+.terminal-host {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Equipped panel */
+.equipped {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+  padding: 18px 28px 22px 24px;
+  font-family: var(--condensed);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: none;
+}
+.eq-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.eq-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.eq-head .eq-class {
+  font-weight: 600;
+  color: var(--mw2-ink);
+}
+.eq-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eq-primary-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.eq-model {
+  overflow: hidden;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 42px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  text-shadow: var(--mw2-shadow-strong) 0 1px 3px;
+}
+.eq-effort {
+  flex-shrink: 0;
+  padding-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.eq-fired {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-3);
+  text-transform: uppercase;
+}
+/* The primary gun. Its parts would blur at this width, so the rail below counts the mounts. */
+.eq-gun .art {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(#0000004d 0 10px 10px);
+}
+.eq-rail {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  padding-top: 4px;
+}
+.eq-mount {
+  flex: 1 1 0;
+  height: 6px;
+  background: #ffffff73;
+}
+.eq-mount.fired {
+  background: var(--mw2-ink);
+}
+.eq-mount.empty {
+  background: var(--mw2-pip-off);
+}
+.eq-secondaries {
+  display: flex;
+  gap: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff59;
+}
+.eq-secondary {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.eq-slot {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: var(--mw2-ink-2);
+  text-transform: uppercase;
+}
+.eq-secondary-model {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+/* Ammo sits in a black panel with a white edge, as the class summary's does. */
+.eq-ammo {
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--mw2-panel);
+  border-left: 3px solid var(--mw2-ink);
+}
+.eq-ammo .label {
+  text-shadow: none;
+}
+.eq-ammo .eq-total {
+  font-weight: 600;
+  color: var(--mw2-ink);
+}
+.eq-meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eq-meter-name {
+  flex-shrink: 0;
+  width: 54px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.16em;
+  color: var(--mw2-ink-3);
+  text-transform: uppercase;
+}
+.eq-meter-value {
+  flex-shrink: 0;
+  width: 84px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: right;
+  text-transform: uppercase;
+}
+.eq-track {
+  display: flex;
+  flex: 1 1 0;
+  height: 6px;
+  background: #ffffff26;
+}
+.eq-fill {
+  background: var(--mw2-ink);
+}
+.eq-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eq-changes .eq-head {
+  padding-bottom: 8px;
+  border-image: linear-gradient(90deg in oklab, var(--mw2-ink-4) 0%, #ffffff00 100%) 0 0 1 0 / 0 0 1px 0;
+  border-bottom: 1px solid transparent;
+}
+.eq-file {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.eq-path {
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 18px;
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+.counts {
+  flex-shrink: 0;
+  font-family: var(--condensed);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+/* Hover, for every row and box that takes a click. A focused or selected one keeps its own look. */
+.workspace:not(.active):hover .workspace-name,
+.mw2-row:not(.focused):hover .gs-skill-side {
+  color: var(--mw2-ink-2);
+}
+.gs-slots .slot:not(.selected):hover {
+  border-color: var(--mw2-ink);
+}
+.ask-button:not(.allow):hover {
+  background-color: #ffffff1a;
+  border-color: var(--mw2-ink);
+}
+.ask-button.allow:hover,
+.deploy:hover,
+.lo-edit-done:hover {
+  filter: brightness(0.9);
+}
+.deploy:hover {
+  filter: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.lo-edit-row:not(.focused):hover {
+  background-color: #ffffff14;
+}
+.lo-step:hover,
+.lo-edit-cancel:hover,
+.composer-key:not(:disabled):hover,
+.composer-foot .stop:hover {
+  color: var(--mw2-ink);
+}
+.slash-row:not(.picked):hover {
+  background: #ffffff14;
+}
+
+/*
+ * The pre-match countdown over a new workspace, artboard `14 · Pre-match countdown · MW2 menu style`. The chat runs
+ * underneath, hidden until the count reaches zero. The class and briefing sit in the lit column, the count beside it
+ * over the focus bar, which burns down like a fuse.
+ */
+.prematch {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  transition: opacity 400ms ease-in;
+}
+.prematch.out {
+  opacity: 0;
+}
+.mw2-column.prematch-column {
+  align-items: flex-end;
+  padding-right: 34px;
+}
+.prematch-column .mw2-heading {
+  padding-right: 0;
+}
+.prematch-mode {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 74px;
+  letter-spacing: -0.01em;
+  text-align: right;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  text-shadow: var(--mw2-shadow-strong) 0 2px 6px;
+  animation: prematch-in 500ms ease-out both;
+}
+.prematch-rule {
+  width: 420px;
+  max-width: 100%;
+  height: 1px;
+  margin: 22px 0;
+  background-image: linear-gradient(90deg in oklab, #ffffff00 0%, var(--mw2-ink-4) 100%);
+}
+.prematch-objective {
+  max-width: 420px;
+  font-family: var(--body);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 30px;
+  text-align: right;
+  text-shadow: var(--mw2-shadow-strong) 0 1px 2px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  animation: prematch-in 500ms 120ms ease-out both;
+}
+.prematch-clock {
+  position: absolute;
+  top: calc(50% - 170px);
+  right: 44px;
+  left: calc(var(--mw2-column) + 104px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.prematch-label {
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: 0.22em;
+  color: var(--mw2-ink-2);
+}
+.prematch-count {
+  height: 250px;
+  font-family: var(--condensed);
+  font-size: 260px;
+  font-weight: 600;
+  line-height: 250px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--mw2-shadow-strong) 0 4px 14px;
+  animation: prematch-tick 1000ms ease-out both;
+}
+/* The focus bar's block, then its slashed bar, which drains from the right over the count, on a faint track. */
+.prematch-fuse {
+  position: relative;
+  width: 100%;
+  height: 38px;
+  background: linear-gradient(#ffffff59, #ffffff59) 104px 18px / calc(100% - 104px) 2px no-repeat;
+}
+.prematch-block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 38px;
+  background: var(--mw2-bar);
+}
+.prematch-bar {
+  position: absolute;
+  top: 0;
+  left: 104px;
+  right: 0;
+  height: 38px;
+  background: var(--mw2-bar);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  transform-origin: left;
+  animation: prematch-drain var(--seconds) linear both;
+}
+.prematch-map {
+  max-width: 50%;
+  text-transform: uppercase;
+}
+
+@keyframes prematch-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes prematch-tick {
+  0% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+@keyframes prematch-drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prematch-mode,
+  .prematch-objective,
+  .prematch-count,
+  .prematch-bar {
+    animation: none;
+  }
+}

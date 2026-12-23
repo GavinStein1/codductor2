@@ -1,0 +1,281 @@
+/*
+ * Paper artboard `11 · Gunsmith · MW2 menu style`. The backdrop, column, rows, focus bar, and prompts are menu.css's;
+ * this adds the category tabs, the row tags, the rail, and the detail beside the list. The slot pickers share it.
+ */
+.gs-readonly {
+  color: var(--mw2-refused);
+}
+
+.gs-tabs {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 20px;
+  padding: 18px 34px 0 96px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.12em;
+  color: var(--mw2-ink-3);
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+.gs-tab {
+  padding-bottom: 5px;
+  cursor: pointer;
+}
+.gs-tab.active {
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--mw2-ink);
+  font-weight: 700;
+  color: var(--mw2-ink);
+}
+.gs-tabs + .mw2-list {
+  margin-top: 22px;
+}
+
+/* A row's tag sits left of its label: the mount it holds, what Return does, or its category. */
+.gs-skill {
+  gap: 18px;
+}
+.gs-skill-side,
+.lo-pick-tune {
+  position: relative;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--mw2-ink-3);
+  text-shadow: var(--mw2-shadow) 0 1px 2px;
+}
+.gs-skill-side:empty {
+  display: none;
+}
+.gs-skill-tag {
+  font-weight: 500;
+  color: var(--mw2-ink-4);
+}
+.gs-skill.selected :is(.gs-skill-side, .lo-pick-tune) {
+  color: var(--mw2-ink);
+  text-shadow: none;
+}
+/* With the rail focused, the list keeps its place but its bar steps back. */
+.gs-list:not(.focused) .mw2-bar {
+  opacity: 0.45;
+}
+
+.gs-foot .gs-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.gs-pos {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 34px;
+  text-shadow: var(--mw2-shadow-strong) 0 1px 3px;
+}
+.gs-foot .gs-notice {
+  padding-bottom: 8px;
+}
+.gs-notice.done {
+  color: var(--mw2-ink);
+}
+
+/* Detail */
+.gs-detail .mw2-primary-head {
+  align-items: flex-start;
+}
+.gs-name-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.gs-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+.gs-name.gs-empty {
+  color: var(--mw2-ink-3);
+}
+.gs-detail .mw2-effort {
+  flex-shrink: 0;
+  padding: 24px 0 0;
+}
+.gs-desc {
+  max-width: 560px;
+  margin: 14px 0 0;
+  font-family: var(--body);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 27px;
+  text-shadow: var(--mw2-shadow-strong) 0 1px 2px;
+  /* A skill's description can run to a page. The rail must stay in view. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+/* The primary gun fills the space between the skill's description and the rail. */
+.gs-gun {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  padding: 16px 0;
+}
+.gs-gun .art {
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+  filter: drop-shadow(#0000004d 0 18px 18px);
+}
+/* An operator stands in the box at its height, so a tall portrait never rises over the name above it. It takes the
+   filler's share too, as it has no stats under it. */
+.gs-gun .art-portrait {
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+}
+.gs-gun:has(.art-portrait) + .mw2-fill {
+  display: none;
+}
+
+/* Rail: filled mounts are white, the previewed one outlined, empty ones dark wells. */
+.gs-rail {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.gs-slots {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+  height: 72px;
+}
+.gs-slots .slot {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  padding: 6px 7px;
+  background: var(--mw2-well);
+  border: 1px solid #ffffff59;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  color: #ffffff99;
+  cursor: pointer;
+}
+.gs-slots .slot.filled {
+  background: var(--mw2-ink);
+  border-color: var(--mw2-ink);
+  color: var(--mw2-bar);
+}
+.gs-slots .slot.preview {
+  padding: 5px 6px;
+  border: 2px solid var(--mw2-ink);
+  color: var(--mw2-ink);
+}
+.gs-slots .art-part-icon {
+  max-width: 26px;
+  margin-top: 2px;
+}
+/* A previewed part's picture is dimmed: it is not mounted yet. */
+.gs-slots .slot.preview .art-part-icon {
+  opacity: 0.6;
+}
+.gs-slot-part {
+  margin-top: auto;
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.gs-slots.focused .slot.selected {
+  outline: 2px solid var(--mw2-ink);
+  outline-offset: 2px;
+}
+.gs-slots.focused .slot.selected:not(.filled) {
+  background: var(--mw2-bar);
+  color: var(--mw2-ink);
+}
+
+/* The skill's record, in the black panel under the rail. */
+.gs-panel .gs-record {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 20px;
+}
+.gs-record-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  color: var(--mw2-ink-3);
+}
+.gs-record-note {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: 0.04em;
+}
+.gs-record-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.gs-record-name {
+  flex-shrink: 0;
+  width: 120px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--mw2-ink-3);
+}
+.gs-record-bar {
+  display: flex;
+  flex: 1 1 0;
+  height: 6px;
+  background: var(--mw2-pip-off);
+}
+.gs-record-bar > div {
+  background: var(--mw2-ink);
+}
+.gs-record-value {
+  flex-shrink: 0;
+  min-width: 56px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: right;
+}
+
+.gs-hints > span {
+  display: contents;
+}
+
+@media (max-height: 760px) {
+  .gs-desc {
+    -webkit-line-clamp: 2;
+  }
+  .gs-slots {
+    height: 48px;
+  }
+  .gs-slot-part,
+  .gs-slots .art-part-icon {
+    display: none;
+  }
+}

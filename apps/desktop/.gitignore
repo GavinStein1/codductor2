@@ -1,0 +1,5 @@
+dist
+release
+.env.local
+art-bakeoff
+art-raw

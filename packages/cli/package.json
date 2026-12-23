@@ -1,0 +1,17 @@
+{
+  "name": "@loadout/cli",
+  "private": true,
+  "type": "module",
+  "bin": { "loadout": "./dist/main.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.332",
+    "@loadout/core": "workspace:*",
+    "@loadout/engine": "workspace:*",
+    "effect": "4.1.7"
+  }
+}
