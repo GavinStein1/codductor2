@@ -67,11 +67,11 @@ If Claude Code reports that it does not know that marketplace, add it first with
 ## Install and run
 
 ```bash
-git clone https://github.com/GavinStein1/loadout.git
+git clone https://github.com/GavinStein1/codductor2.git
 ```
 
 ```bash
-cd loadout
+cd codductor2
 ```
 
 ```bash
