@@ -1,3 +1,5 @@
+![Codductor 2](docs/banner.webp)
+
 # Loadout
 
 A desktop app over [Claude Code](https://code.claude.com). You save a model, skills, MCP servers and spending limits as a named **class**, then **deploy** that class into a git worktree, where a Claude Code session does the work. Each deploy is a workspace with its own branch, chat, terminal and diff.
